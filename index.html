@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Nouman Tahir | UAV and autonomy engineer</title>
+<meta name="description" content="Muhammad Nouman Tahir builds autonomous drones and robots. MS ECE student and graduate research assistant at Youngstown State University; TEKNOFEST 2024 finalist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F8FB; --panel:#FFFFFF; --ink:#0F1B2D; --muted:#4A5A72; --line:#D5DDE9;
+  --blue:#0050B4; --blue-tint:#E6EEF9; --signal:#FF5A1F;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:#003A85}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;letter-spacing:-.02em}
+p{margin:0 0 1em}
+.about p,.sub,.more p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.about dl,.about dl *{text-align:revert}
+ul{margin:0;padding:0;list-style:none}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(246,248,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{gap:16px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.bar b{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+.bar nav{display:flex;gap:22px;font-size:16px}
+.bar nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:var(--blue)}
+
+/* hero */
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,76px);font-weight:800;color:var(--blue);line-height:.95}
+.hero .now{font:600 19px/1.35 var(--display);letter-spacing:-.005em;margin:18px 0 0;max-width:42ch;padding-left:14px;border-left:3px solid var(--signal)}
+.hero .role{font-family:var(--display);font-size:clamp(20px,2.4vw,28px);font-weight:500;margin:26px 0 14px;max-width:28ch;line-height:1.15}
+.hero p.lede{color:var(--muted);max-width:46ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;font:600 16px var(--body);text-decoration:none;border:1.5px solid var(--blue)}
+.btn.solid{background:var(--blue);color:#fff}
+.btn.solid:hover{background:#003A85;color:#fff}
+.btn.line{color:var(--blue);background:transparent}
+.btn.line:hover{background:var(--blue-tint)}
+.sim{position:relative;border:1.5px solid var(--ink);border-radius:4px;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px,var(--panel);aspect-ratio:1/1;overflow:hidden;cursor:crosshair}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sim .hint{position:absolute;left:12px;bottom:10px;font-size:14px;color:var(--muted);background:var(--panel);padding:2px 8px;border-radius:3px;pointer-events:none}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(32px,4vw,48px);font-weight:700;margin-bottom:12px}
+.sub{color:var(--muted);max-width:60ch;margin-bottom:40px}
+.about .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+.about p{max-width:62ch}
+.portrait{display:block;width:100%;max-width:360px;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:4px;margin-top:24px;border:1.5px solid var(--ink)}
+.facts{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--muted)} .facts dd{margin:0;font-weight:600;text-align:right}
+dl.facts{margin:0}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--line);align-items:start}
+.proj:first-of-type{border-top:1.5px solid var(--ink)}
+.proj.flip .media{order:2}
+.when{color:var(--muted);font-size:16px;margin-bottom:8px}
+.proj h3{font-size:clamp(26px,3vw,36px);font-weight:700;margin-bottom:14px}
+.proj ul{margin:0 0 16px 0}
+.proj li{position:relative;padding-left:18px;margin-bottom:8px}
+.proj li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px;font-weight:600}
+.links a{display:inline-flex;gap:6px;align-items:center}
+.media{aspect-ratio:4/3;border-radius:4px;background:
+  linear-gradient(rgba(0,80,180,.12) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,rgba(0,80,180,.12) 1px,transparent 1px) 0 0/24px 24px,var(--blue-tint);
+  border:1.5px solid var(--blue);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;position:relative;overflow:hidden}
+ .media.has{padding:0;background:var(--ink)}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 12px;color:#fff;font-size:16px;background:linear-gradient(transparent,rgba(15,27,45,.8));pointer-events:none}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media .fact{font-family:var(--display);font-size:clamp(28px,3.4vw,44px);font-weight:800;color:var(--blue);line-height:1;letter-spacing:-.02em}
+.media .cap{margin-top:8px;color:var(--ink);font-size:16px;max-width:30ch}
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:1.5px solid var(--ink);margin-top:16px}
+.more article{padding:22px 0;border-bottom:1px solid var(--line)}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:14px;background:var(--blue-tint)}
+.more h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.more p{margin:0 0 10px;color:var(--muted);font-size:17px}
+.more.three{grid-template-columns:repeat(3,1fr);gap:0 32px}
+.sect-label{font-family:var(--display);font-size:24px;font-weight:700;margin:56px 0 0}
+
+/* timeline rows */
+.row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--line)}
+.rows{border-top:1.5px solid var(--ink)}
+.rows .row:first-child{border-top:0}
+.row.has-logo{grid-template-columns:200px 1fr 132px}
+.row .logo{justify-self:end;align-self:start;max-width:120px;max-height:84px;width:auto;height:auto;object-fit:contain}
+.row .logo.chip{background:var(--ink);border-radius:6px;padding:8px 10px;max-width:132px;box-sizing:border-box}
+.row .when{margin:0}
+.row h3{font-size:24px;font-weight:700;margin-bottom:4px}
+.row .org{color:var(--muted);margin-bottom:10px}
+.row ul{max-width:70ch}
+.row li{position:relative;padding-left:18px;margin-bottom:6px}
+.row li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--blue)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:1.5px solid var(--ink)}
+.skills div{padding:18px 0;border-bottom:1px solid var(--line)}
+.skills h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.skills p{margin:0;color:var(--muted)}
+
+/* lists */
+.plain li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px}
+.plain{border-top:1.5px solid var(--ink)}
+.lw{display:flex;gap:16px;align-items:center}
+.cert{flex:none;width:88px;height:64px;object-fit:cover;border-radius:3px;border:1px solid var(--line);background:var(--blue-tint)}
+.plain .r{color:var(--muted);text-align:right;white-space:nowrap}
+.plain small{display:block;color:var(--muted);font-size:16px}
+
+/* contact */
+.contact h2{font-size:clamp(36px,5vw,64px)}
+.contact .big{font-family:var(--display);font-size:clamp(22px,3.2vw,36px);font-weight:700;word-break:break-word}
+footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .hero .wrap,.about .wrap,.proj{grid-template-columns:1fr}
+  .proj.flip .media{order:0}
+  .row,.row.has-logo{grid-template-columns:1fr;gap:6px}
+  .row .logo{justify-self:start;max-height:64px}
+  .more,.more.three,.skills{grid-template-columns:1fr}
+  .bar nav{gap:14px;font-size:15px}
+  .bar nav a.hide-sm{display:none}
+  .sim{aspect-ratio:4/3}
+  .plain li{flex-direction:column;gap:4px}.lw{display:flex;gap:16px;align-items:center}
+.cert{flex:none;width:88px;height:64px;object-fit:cover;border-radius:3px;border:1px solid var(--line);background:var(--blue-tint)}
+.plain .r{text-align:left;white-space:normal}
+}
+@media (max-width:560px){.bar nav a:not([href="#contact"]){display:none}.bar b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <b>Muhammad Nouman Tahir</b>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a class="hide-sm" href="#experience">Experience</a>
+    <a class="hide-sm" href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero" style="border-top:0;padding-top:48px">
+  <div class="wrap">
+    <div>
+      <h1>Muhammad Nouman Tahir</h1>
+      <p class="now">Graduate Research Assistant and MS student in Electrical and Computer Engineering at Youngstown State University, United States</p>
+      <p class="role">I build drones and robots that do their jobs on their own.</p>
+      <p class="lede">Mechanical engineer turned UAV and autonomy engineer. My research is on drones that 3D-print.</p>
+      <div class="actions">
+        <a class="btn solid" href="Nouman_Tahir_CV.pdf">Download CV</a>
+        <a class="btn line" href="#contact">Get in touch</a>
+        <a class="btn line" href="https://github.com/NoumanT1247">GitHub</a>
+        <a class="btn line" href="https://www.linkedin.com/in/muhammad-nouman-tahir-7ba055282/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="sim" id="sim" role="img" aria-label="Interactive animation: a small drone flies to wherever you click.">
+      <canvas id="cv"></canvas>
+      <span class="hint">Click anywhere to send the drone there</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      <img class="portrait" src="profile.jpg" alt="Muhammad Nouman Tahir holding a Team Vitesse fixed-wing drone at a UAV competition" width="360" height="480">
+    </div>
+    <div>
+      <p>I started in mechanical engineering at NUST in Pakistan and kept moving toward the part where machines decide things for themselves: flight control, computer vision and autonomous navigation.</p>
+      <p>I led Team Vitesse, a student team that built autonomous VTOL aircraft, quadcopters and ground vehicles. In 2024 we were the only Pakistani team to reach the finals of the TEKNOFEST International UAV Competition in Türkiye. My final-year project, an autonomous delivery robot, led to a patent filing.</p>
+      <p>Now I'm at YSU as a graduate research assistant, working on flight control for drones that build with material while their weight and balance change.</p>
+      <dl class="facts" style="margin-top:28px">
+        <div><dt>Now</dt><dd>MS ECE and Graduate Research Assistant, YSU</dd></div>
+        <div><dt>Before</dt><dd>BE Mechanical Engineering, NUST (2025)</dd></div>
+        <div><dt>Location</dt><dd>United States</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Competition aircraft, a delivery robot and current research. Photos and video for each project are in the linked folders.</p>
+
+    <article class="proj">
+      <div>
+        <p class="when">Feb 2025 to Sep 2025</p>
+        <h3>Sky Rescue and VertiDock: two autonomous missions for TEKNOFEST 2025</h3>
+        <ul>
+          <li>Mission 1, Sky Rescue: a dual-drone disaster-relief system. A VTOL aircraft scans for survivors with YOLOv8 and an OAK-D Lite camera and computes their GPS coordinates. A multirotor receives the location and drops aid by parachute.</li>
+          <li>Mission 2, VertiDock: a drone that lands on a moving ground vehicle. It switches from GPS to vision-based flight using an OAK-D depth camera and YOLOv11, running on a Jetson Orin Nano with TensorRT.</li>
+          <li>Both run on Pixhawk 6C with ArduPilot, with custom pymavlink code for drone-to-drone and drone-to-vehicle coordination. I led the team at Team Vitesse.</li>
+        </ul>
+        <div class="links">
+          <a href="https://drive.google.com/drive/folders/1ujUNBiOS-TfmRwXsjHmcWF07OpT8aCLJ?usp=sharing">All photos and video</a>
+          <a href="https://drive.google.com/drive/folders/1IoX4i5L5SC4dt7uHSzVgccfyOerxxvAo?usp=sharing">Mission 1</a>
+          <a href="https://drive.google.com/drive/folders/1w3JeKSwYEMLhxm2ULYvGvnDpJNCPMw78?usp=sharing">Mission 2</a>
+          <a href="https://www.teknofest.org/en/season/2025">TEKNOFEST</a>
+        </div>
+      </div>
+      <figure class="media has" data-slot="teknofest-2025" style="margin:0"><img src="https://lh3.googleusercontent.com/d/1FaPBerm7bxt5g9TzJaTDZOOhXFGQizjD=w1400" alt="CAD model of the VTOL aircraft for Mission 1" loading="lazy" referrerpolicy="no-referrer"><figcaption>VTOL aircraft design, Mission 1</figcaption></figure>
+    </article>
+
+    <article class="proj flip">
+      <div>
+        <p class="when">Jul 2024 to Sep 2024</p>
+        <h3>TEKNOFEST 2024 International UAV Competition finalist</h3>
+        <ul>
+          <li>The only Pakistani team to qualify for the finals, held in Kahramanmaraş, Türkiye.</li>
+          <li>Built an autonomous quadcopter that detects a target drone and intercepts it with a net gun. I wrote the automation with pymavlink on a Jetson Nano, using an OAK-D Lite depth camera for real-time target tracking.</li>
+        </ul>
+        <div class="links">
+          <a href="https://drive.google.com/drive/folders/1lDn3e94mum_IrzjNGSaWmvQkl0LGrugy?usp=sharing">Photos and video</a>
+          <a href="https://drive.google.com/drive/folders/1D5gts-390ZPSbetDJ-QdBmUjjl5DDXqv?usp=sharing">Finalist certificate</a>
+        </div>
+      </div>
+      <figure class="media has" data-slot="teknofest-2024" style="margin:0"><img src="https://lh3.googleusercontent.com/d/1OeflmJa0V4HYscjTiLeYubrFA5WCBVK_=w1400" alt="Team Vitesse at TEKNOFEST 2024 in Kahramanmaraş" loading="lazy" referrerpolicy="no-referrer"><figcaption>Team Vitesse at TEKNOFEST 2024</figcaption></figure>
+    </article>
+
+    <article class="proj">
+      <div>
+        <p class="when">Sep 2024 to May 2025</p>
+        <h3>Autonomous delivery robot with a curb-climbing mechanism</h3>
+        <ul>
+          <li>GPS-guided robot for delivering packages in controlled environments, with a depth camera and computer vision for obstacle detection and optimized routing for 24/7 operation.</li>
+          <li>Four-arm curb-climbing mechanism filed as a patent with IPO Pakistan in Oct 2025 (application 23804-D). I'm the main inventor.</li>
+          <li>Undergraduate final-year project, supervised by Dr. Saqib Nazir (NUST) and co-supervised by Dr. Doğu Çağdaş Atilla (Altınbaş University).</li>
+        </ul>
+        <div class="links">
+          <a href="https://drive.google.com/drive/folders/1CktWe3zq4YTiT7fDn7bnQixuHXmcfAzL?usp=sharing">Photos and video</a>
+          <a href="https://drive.google.com/drive/folders/1uzE4qkVb-VtmaB1m1jH063y3jshM8KaW?usp=sharing">Patent filing</a>
+        </div>
+      </div>
+      <figure class="media has" data-slot="delivery-bot" style="margin:0"><iframe src="https://drive.google.com/file/d/142QWTV6cn5Bd8kuVkm9q8mTgupxwMVCY/preview" title="Simulation of the curb-climbing mechanism" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><figcaption>Curb-climbing mechanism in simulation</figcaption></figure>
+    </article>
+
+    <article class="proj flip">
+      <div>
+        <p class="when">Nov 2026 to present</p>
+        <h3>AI crack detection with a simulated drone</h3>
+        <ul>
+          <li>Individual entry in the ASCE 2027 AI in Civil Engineering Competition.</li>
+          <li>Trained a U-Net (ResNet34, PyTorch) to segment cracks. It scores F1 0.73 on CrackSeg9k and 0.79 on the held-out Ozgenel set.</li>
+          <li>In a Webots simulation, a Mavic 2 Pro runs segmentation in real time (about 88 ms per frame), maps each crack to its wall and position, and found 22 of 22 simulated cracks. I'm extending it to 3D reconstruction.</li>
+        </ul>
+        <div class="links"><a href="https://github.com/NoumanT1247">GitHub profile</a></div>
+      </div>
+      <figure class="media" data-slot="asce" style="margin:0">
+        <div class="fact">22 of 22 cracks found</div>
+        <div class="cap">In simulation, Webots</div>
+      </figure>
+    </article>
+
+    <article class="proj">
+      <div>
+        <p class="when">Aug 2026 to present</p>
+        <h3>Aerial additive manufacturing (MS thesis)</h3>
+        <ul>
+          <li>Developing a control framework for drones that 3D-print with building material.</li>
+          <li>The core problem is keeping flight accurate while the drone's mass and center of gravity shift as it deposits material.</li>
+          <li>The aim is to extend this from one drone to coordinated multi-drone construction.</li>
+          <li>Supervised by Dr. Yuqiu Ye, with co-advisor Dr. Zefeng Lyu, at Youngstown State University.</li>
+        </ul>
+      </div>
+      <figure class="media" data-slot="aam" style="margin:0">
+        <div class="fact">Drones that build</div>
+        <div class="cap">MS thesis, YSU</div>
+      </figure>
+    </article>
+
+    <h3 class="sect-label">More builds</h3>
+    <div class="more three">
+      <article>
+        <img class="thumb" src="https://lh3.googleusercontent.com/d/1qPZfCCqyo66ZRzFriZwsX2PUuJLkOFnI=w900" alt="Final look of the IMechE quadcopter" loading="lazy" referrerpolicy="no-referrer">
+        <h3>Autonomous quadcopter, IMechE UAS Challenge Pakistan 2024</h3>
+        <p>Led development of a quadcopter that flies blood-sample delivery missions on its own and detects landmarks with computer vision, using a Jetson Nano, pymavlink and an OAK-D depth camera. Oct 2024 to Apr 2025.</p>
+        <div class="links"><a href="https://drive.google.com/drive/folders/1PtFAWYNhUc9sVE2Gm8DiSKk8ClWkbRiB?usp=sharing">Photos and video</a></div>
+      </article>
+      <article>
+        <img class="thumb" src="https://lh3.googleusercontent.com/d/1ekhi_STTuza8XHHlX-gSjD1UoY_SP9x7=w900" alt="The fixed-wing UAV built for NDBFC'24" loading="lazy" referrerpolicy="no-referrer">
+        <h3>Fixed-wing UAV, NDBFC'24</h3>
+        <p>Designed a fixed-wing aircraft with a single carbon-fiber boom and tapered wings, built from balsa, XPS foam, depron and carbon fiber, for payload delivery, maneuvers and precision landing at the National Design, Build and Fly Competition. Oct 2024 to Dec 2024.</p>
+        <div class="links"><a href="https://drive.google.com/drive/folders/1biUjjHt_rWf6fI6Jr7mpXqKFbYw1-EhM?usp=sharing">Photos and video</a></div>
+      </article>
+      <article>
+        <img class="thumb" src="https://lh3.googleusercontent.com/d/1r_9J-FM6OeD_EAHwclAp5DXwuUwuJE1A=w900" alt="The off-road buggy at Piston Cup" loading="lazy" referrerpolicy="no-referrer">
+        <h3>Off-road buggy, Piston Cup SMME</h3>
+        <p>Designed and built an off-road buggy, tuning the powertrain and suspension for rough terrain. The team won Best Maneuverability in 2023 and 2024 and finished second runner-up in 2023. I led the powertrain design team.</p>
+        <div class="links">
+          <a href="https://drive.google.com/drive/folders/1IyOqEvPkr5JRsbnORurr03NZnhmSIF5Q?usp=sharing">Photos and video</a>
+          <a href="https://piston-cup.vercel.app/">Piston Cup</a>
+        </div>
+      </article>
+    </div>
+    <div class="more three" style="margin-top:0;border-top:0">
+      <article>
+        <h3>VTOL fixed-wing UAV, TEKNOFEST 2026</h3>
+        <p>Built with Team Vitesse for the International UAV Competition. The aircraft takes off and lands vertically and cruises as a fixed-wing plane. Feb 2026 to Jul 2026.</p>
+      </article>
+      <article>
+        <h3>Humanoid movement mirroring in Webots</h3>
+        <p>Wrote an algorithm that makes a Sony QRIO humanoid copy a person's full-body movements in real time, using Python, OpenCV and MediaPipe pose detection on webcam video. Apr 2024 to May 2024.</p>
+      </article>
+      <article>
+        <h3>UAV swarm and gesture control</h3>
+        <p>At the Aerial Robotics Lab, NUST, built a deep-learning swarm that copies hand trajectories, plus real-time gesture control and face tracking with OpenCV and MediaPipe. Jun 2023 to Aug 2023.</p>
+        <div class="links"><a href="https://drive.google.com/drive/folders/1DUjVMuTm-vBLqbyh9iGjcjOTtVEtSGDM?usp=sharing">Photos and video</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <div class="rows" style="margin-top:28px">
+      <div class="row">
+        <p class="when">Aug 2026 to present</p>
+        <div>
+          <h3>Graduate Research Assistant</h3>
+          <p class="org">Department of Electrical and Computer Engineering, Youngstown State University</p>
+          <ul>
+            <li>Thesis work on aerial additive manufacturing, plus the ASCE 2027 crack-detection entry described above.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <p class="when">Jun 2025 to Aug 2025</p>
+        <div>
+          <h3>Drone path planning</h3>
+          <p class="org">With Dr. Samer Hanoun, Deakin University, Australia</p>
+          <ul>
+            <li>Simulated in ROS 2 Humble, Gazebo Harmonic and PX4-Autopilot, with model training for detection and segmentation.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <p class="when">Jun 2023 to Aug 2023</p>
+        <div>
+          <h3>Research Intern</h3>
+          <p class="org">Aerial Robotics Lab, SINES, NUST</p>
+          <ul>
+            <li>Built a deep-learning UAV swarm that replicates hand trajectories, with a Python fleet controller for synchronized flight.</li>
+            <li>Implemented real-time gesture control and face tracking for autonomous flight.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sect-label">Publications and patent</h3>
+    <ul class="plain" style="margin-top:16px">
+      <li><span><b>Four Arms Curb Climbing Robot</b><small>Patent application 23804-D, filed with IPO Pakistan, Oct 2025</small></span><span class="r">Main inventor</span></li>
+      <li><span><b>Vision Language Models with YOLO-Based Visual Backbones for Sugarcane Disease Diagnosis: A Comprehensive Review</b><small>Under review, IEEE Transactions on Artificial Intelligence</small></span><span class="r">Fourth author</span></li>
+      <li><span><b>AI-Enhanced Distributed Fiber Optic Sensing for Structural Health Monitoring: A Comprehensive Review with Emphasis on Explainable AI</b><small>Under review, ACM Transactions on Sensor Networks</small></span><span class="r">Fifth author</span></li>
+      <li><span><b>Stress Detection Using Wearable Technology and Artificial Intelligence: Protocols, Security, and Opportunities</b><small>Under review, ACM Journal on Emerging Technologies in Computing Systems</small></span><span class="r">Seventh author</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="rows" style="margin-top:28px">
+      <div class="row">
+        <p class="when">Nov 2025 to Aug 2026</p>
+        <div>
+          <h3>Automation Engineer</h3>
+          <p class="org"><a href="http://asm-solutions.weebly.com/">ASM Solutions</a></p>
+          <ul>
+            <li>Delivered industrial automation projects that combine PLC control with vision-guided robotic arms for sorting and assembly cells.</li>
+            <li>Programmed robotic manipulators using computer vision for object detection and AI for path optimization.</li>
+            <li>Built SCADA dashboards and AI-driven predictive maintenance to cut actuator downtime.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row has-logo">
+        <p class="when">Jul 2024 to Aug 2026</p>
+        <div>
+          <h3>Team Lead and Automation Engineer</h3>
+          <p class="org">Team Vitesse</p>
+          <ul><li>Led the autonomous aircraft and ground vehicle builds shown under Projects: TEKNOFEST 2024 and 2025, IMechE UAS Challenge and NDBFC'24.</li></ul>
+        </div>
+        <img class="logo chip" src="logo-vitesse.png" alt="Team Vitesse logo" loading="lazy">
+      </div>
+      <div class="row">
+        <p class="when">Aug 2025 to Oct 2025</p>
+        <div>
+          <h3>Robotics and AI Instructor</h3>
+          <p class="org">Roots Ivy International, Islamabad</p>
+          <ul><li>Taught AI sessions and hands-on workshops on drones, Arduino and STEM kits, and mentored students for academic and co-curricular competitions.</li></ul>
+        </div>
+      </div>
+      <div class="row has-logo">
+        <p class="when">May 2023 to May 2025</p>
+        <div>
+          <h3>Powertrain Engineer</h3>
+          <p class="org">Team Wild Wheelers</p>
+          <ul><li>Led the powertrain design team for an off-road buggy and competed in Piston Cup SMME 2023 and 2024.</li></ul>
+        </div>
+        <img class="logo chip" src="logo-wildwheelers.png" alt="Team Wild Wheelers logo" loading="lazy">
+      </div>
+      <div class="row">
+        <p class="when">Aug 2023 to Aug 2024</p>
+        <div>
+          <h3>Vice President</h3>
+          <p class="org">ASHRAE NUST Student Chapter</p>
+          <ul><li>Led the student chapter and helped run events, including the International Conference on Digital Futures and Transformative Technologies 2023. Earlier roles: Director Admin Events (2022 to 2023) and Executive Admin Events (2021 to 2022).</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" style="margin-top:28px">
+      <div><h3>Programming</h3><p>Python, C, C++, MATLAB, LabVIEW</p></div>
+      <div><h3>Robotics and automation</h3><p>ROS 2 (Humble), Gazebo, PX4, ArduPilot, Webots, Raspberry Pi, Jetson Nano, Arduino, ESP32</p></div>
+      <div><h3>Computer vision and AI</h3><p>OpenCV, MediaPipe, YOLOv8, PyTorch, U-Net, semantic segmentation, deep learning</p></div>
+      <div><h3>Control systems and UAVs</h3><p>pymavlink, MAVLink, MAVROS, drone swarm control, UAV development, Pixhawk 6C, Orange Cube+</p></div>
+      <div><h3>Mechanical design and simulation</h3><p>SolidWorks, AutoCAD, Ansys Fluent, Comsol, 3D printing</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="rows" style="margin-top:28px">
+      <div class="row has-logo">
+        <p class="when">Aug 2026 to present</p>
+        <div>
+          <h3>MS in Electrical and Computer Engineering</h3>
+          <p class="org"><a href="https://ysu.edu/">Youngstown State University</a>, Ohio, USA</p>
+        </div>
+        <img class="logo" src="logo-ysu.png" alt="Youngstown State University logo" loading="lazy">
+      </div>
+      <div class="row has-logo">
+        <p class="when">Nov 2021 to Jun 2025</p>
+        <div>
+          <h3>BE in Mechanical Engineering</h3>
+          <p class="org">School of Mechanical and Manufacturing Engineering, <a href="https://nust.edu.pk/">National University of Sciences and Technology (NUST)</a>, Islamabad, Pakistan</p>
+        </div>
+        <img class="logo" src="logo-nust.png" alt="NUST logo" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="honors">
+  <div class="wrap">
+    <h2>Awards and certifications</h2>
+    <ul class="plain" style="margin-top:28px">
+      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/1NAU2M5_j4vy-wwKPxEwWysa2LmAjaQtV=w240" alt="Medal and certificate of merit" loading="lazy" referrerpolicy="no-referrer"><span><b>Rector's High Achievers Gold Medal, NUST 2024</b><small>For international achievement</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1OTl8-YTOsznuwsa2VS9iksFpXn-9pJAP?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/1g7LutR1Kklui_g1yzVIMj2C3Nx7YpN9R=w240" alt="Certificate of merit" loading="lazy" referrerpolicy="no-referrer"><span><b>Rector's High Achievers Award, NUST 2023</b><small>For performance in a national-level competition (Piston Cup)</small></span></span><a class="r" href="https://drive.google.com/drive/folders/11NFTs2ukShRPm0itNhzohM6rpUUg4MUA?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/18rrdO5f9kjh1ykyfBPt9nVCmCxDlBC0M=w240" alt="TEKNOFEST 2024 finalist certificate" loading="lazy" referrerpolicy="no-referrer"><span><b>TEKNOFEST 2024 finalist</b><small>Only team from Pakistan to qualify for the finals</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1D5gts-390ZPSbetDJ-QdBmUjjl5DDXqv?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/1EfxNyNMIPXFXIpRKO_PHrhLPHreWm37k=w240" alt="Best Maneuvering Performance certificate" loading="lazy" referrerpolicy="no-referrer"><span><b>Best Maneuverability Award, Piston Cup SMME 2023 and 2024</b><small>Won twice</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1SKV8FPAZ7lYHKhfwUoYQ2G-aXnO0FuRN?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/1tOvmnrTaIXcjkU6r4tmIG9Vth1wzH-i3=w240" alt="Lapel pin award" loading="lazy" referrerpolicy="no-referrer"><span><b>Lapel Pin Award, NUST</b><small>For service as an ASHRAE NUST Student Chapter office bearer</small></span></span><a class="r" href="https://drive.google.com/drive/folders/13pkD9Bar3H760HVlAcgw1jtTy3tLDrxN?usp=sharing">Certificate</a></li>
+      <li><span><b>FAA Part 107 Remote Pilot Certificate (small UAS)</b><small>Studying through Unmanned Safety Institute courses at YSU: Part 107 prep, UAS technical foundations, UAS operations, VSO flight</small></span><span class="r">In progress</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="sub">Email is the fastest way to reach me.</p>
+    <p class="big"><a href="mailto:mtahir@student.ysu.edu">mtahir@student.ysu.edu</a></p>
+    <div class="actions">
+      <a class="btn solid" href="Nouman_Tahir_CV.pdf">Download CV</a>
+      <a class="btn line" href="https://www.linkedin.com/in/muhammad-nouman-tahir-7ba055282/">LinkedIn</a>
+      <a class="btn line" href="https://github.com/NoumanT1247">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Muhammad Nouman Tahir. Based in the United States.</div></footer>
+
+<script>
+(function(){
+  var box=document.getElementById('sim'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,dpr;
+  function size(){dpr=window.devicePixelRatio||1;W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();window.addEventListener('resize',size);
+  var d={x:W*.3,y:H*.6,vx:0,vy:0,a:0},target=null,idle=0,trail=[],marks=[];
+  function pick(){return{x:W*(.18+Math.random()*.64),y:H*(.18+Math.random()*.64)}}
+  target=pick();
+  box.addEventListener('pointerdown',function(e){
+    var r=box.getBoundingClientRect();target={x:e.clientX-r.left,y:e.clientY-r.top};idle=0;
+    marks.push({x:target.x,y:target.y,t:0});
+  });
+  function drawDrone(x,y,a,t){
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);
+    ctx.strokeStyle='#0F1B2D';ctx.lineWidth=2.5;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(-16,-16);ctx.lineTo(16,16);ctx.moveTo(16,-16);ctx.lineTo(-16,16);ctx.stroke();
+    ctx.fillStyle='#0F1B2D';ctx.beginPath();ctx.arc(0,0,7,0,6.283);ctx.fill();
+    ctx.fillStyle='#FF5A1F';ctx.beginPath();ctx.arc(0,-3,2.6,0,6.283);ctx.fill();
+    [[-16,-16],[16,-16],[-16,16],[16,16]].forEach(function(p,i){
+      ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(t*(i%2?1:-1)*0.9);
+      ctx.strokeStyle='#0050B4';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-10,0);ctx.lineTo(10,0);ctx.stroke();ctx.restore()});
+    ctx.restore();
+  }
+  var last=0;
+  function frame(ts){
+    var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+    var dx=target.x-d.x,dy=target.y-d.y,dist=Math.hypot(dx,dy);
+    if(dist<10){idle+=dt;if(idle>1.4){target=pick();idle=0}}
+    d.vx+=(dx*14-d.vx*5.5)*dt;d.vy+=(dy*14-d.vy*5.5)*dt;
+    d.x+=d.vx*dt;d.y+=d.vy*dt;
+    var tilt=Math.max(-.5,Math.min(.5,d.vx/500));d.a+=(tilt-d.a)*.15;
+    trail.push({x:d.x,y:d.y,l:1});if(trail.length>90)trail.shift();
+    ctx.clearRect(0,0,W,H);
+    ctx.lineWidth=3;ctx.lineCap='round';
+    for(var i=1;i<trail.length;i++){ctx.strokeStyle='rgba(255,90,31,'+(i/trail.length*.7)+')';ctx.beginPath();ctx.moveTo(trail[i-1].x,trail[i-1].y);ctx.lineTo(trail[i].x,trail[i].y);ctx.stroke()}
+    marks=marks.filter(function(m){return m.t<1});
+    marks.forEach(function(m){m.t+=dt*.8;ctx.strokeStyle='rgba(0,80,180,'+(1-m.t)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(m.x,m.y,6+m.t*26,0,6.283);ctx.stroke()});
+    ctx.strokeStyle='rgba(0,80,180,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(target.x-7,target.y);ctx.lineTo(target.x+7,target.y);ctx.moveTo(target.x,target.y-7);ctx.lineTo(target.x,target.y+7);ctx.stroke();
+    drawDrone(d.x,d.y,d.a,ts/1000*40);
+    if(!reduce||marks.length||true)requestAnimationFrame(frame);
+  }
+  if(reduce){target={x:W*.6,y:H*.45};d.x=target.x;d.y=target.y;var once=function(ts){ctx.clearRect(0,0,W,H);drawDrone(d.x,d.y,0,0)};once();
+    box.addEventListener('pointerdown',function(){d.x=target.x;d.y=target.y;once()});
+  }else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
