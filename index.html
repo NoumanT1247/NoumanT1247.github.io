@@ -514,7 +514,8 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
   size();window.addEventListener('resize',size);
   var d={x:W*.3,y:H*.6,vx:0,vy:0,a:0},target=null,idle=0,trail=[],marks=[];
   function pick(){return{x:W*(.18+Math.random()*.64),y:H*(.18+Math.random()*.64)}}
-  target=pick();
+  target=reduce?{x:W*.6,y:H*.45}:pick();
+  if(reduce){d.x=target.x;d.y=target.y}
   box.addEventListener('pointerdown',function(e){
     var r=box.getBoundingClientRect();target={x:e.clientX-r.left,y:e.clientY-r.top};idle=0;
     marks.push({x:target.x,y:target.y,t:0});
@@ -534,7 +535,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
   function frame(ts){
     var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
     var dx=target.x-d.x,dy=target.y-d.y,dist=Math.hypot(dx,dy);
-    if(dist<10){idle+=dt;if(idle>1.4){target=pick();idle=0}}
+    if(dist<10&&!reduce){idle+=dt;if(idle>1.4){target=pick();idle=0}}
     d.vx+=(dx*14-d.vx*5.5)*dt;d.vy+=(dy*14-d.vy*5.5)*dt;
     d.x+=d.vx*dt;d.y+=d.vy*dt;
     var tilt=Math.max(-.5,Math.min(.5,d.vx/500));d.a+=(tilt-d.a)*.15;
@@ -545,12 +546,10 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
     marks=marks.filter(function(m){return m.t<1});
     marks.forEach(function(m){m.t+=dt*.8;ctx.strokeStyle='rgba(0,80,180,'+(1-m.t)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(m.x,m.y,6+m.t*26,0,6.283);ctx.stroke()});
     ctx.strokeStyle='rgba(0,80,180,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(target.x-7,target.y);ctx.lineTo(target.x+7,target.y);ctx.moveTo(target.x,target.y-7);ctx.lineTo(target.x,target.y+7);ctx.stroke();
-    drawDrone(d.x,d.y,d.a,ts/1000*40);
-    if(!reduce||marks.length||true)requestAnimationFrame(frame);
+    drawDrone(d.x,d.y,d.a,reduce?0:ts/1000*40);
+    requestAnimationFrame(frame);
   }
-  if(reduce){target={x:W*.6,y:H*.45};d.x=target.x;d.y=target.y;var once=function(ts){ctx.clearRect(0,0,W,H);drawDrone(d.x,d.y,0,0)};once();
-    box.addEventListener('pointerdown',function(){d.x=target.x;d.y=target.y;once()});
-  }else requestAnimationFrame(frame);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
