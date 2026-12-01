@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Nouman Tahir | UAV and autonomy engineer</title>
 <meta name="description" content="Muhammad Nouman Tahir builds autonomous drones and robots. MS ECE student and graduate research assistant at Youngstown State University; TEKNOFEST 2024 finalist.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/source-sans-3-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/source-sans-3-latin-wght-italic.woff2) format("woff2")}
 :root{
   --paper:#F6F8FB; --panel:#FFFFFF; --ink:#0F1B2D; --muted:#4A5A72; --line:#D5DDE9;
   --blue:#0050B4; --blue-tint:#E6EEF9; --signal:#FF5A1F;
@@ -88,6 +89,7 @@ dl.facts{margin:0}
  .media.has{padding:0;background:var(--ink)}
 .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .media figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 12px;color:#fff;font-size:16px;background:linear-gradient(transparent,rgba(15,27,45,.8));pointer-events:none}
+.media video+figcaption{bottom:auto;top:0;padding:12px 18px 28px;background:linear-gradient(rgba(15,27,45,.8),transparent)}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media .fact{font-family:var(--display);font-size:clamp(28px,3.4vw,44px);font-weight:800;color:var(--blue);line-height:1;letter-spacing:-.02em}
 .media .cap{margin-top:8px;color:var(--ink);font-size:16px;max-width:30ch}
@@ -224,7 +226,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
           <a href="https://www.teknofest.org/en/season/2025">TEKNOFEST</a>
         </div>
       </div>
-      <figure class="media has" data-slot="teknofest-2025" style="margin:0"><img src="https://lh3.googleusercontent.com/d/1FaPBerm7bxt5g9TzJaTDZOOhXFGQizjD=w1400" alt="CAD model of the VTOL aircraft for Mission 1" loading="lazy" referrerpolicy="no-referrer"><figcaption>VTOL aircraft design, Mission 1</figcaption></figure>
+      <figure class="media has" data-slot="teknofest-2025" style="margin:0"><img src="img/vtol-cad.jpg" alt="CAD model of the VTOL aircraft for Mission 1" loading="lazy"><figcaption>VTOL aircraft design, Mission 1</figcaption></figure>
     </article>
 
     <article class="proj flip">
@@ -240,7 +242,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
           <a href="https://drive.google.com/drive/folders/1D5gts-390ZPSbetDJ-QdBmUjjl5DDXqv?usp=sharing">Finalist certificate</a>
         </div>
       </div>
-      <figure class="media has" data-slot="teknofest-2024" style="margin:0"><img src="https://lh3.googleusercontent.com/d/1OeflmJa0V4HYscjTiLeYubrFA5WCBVK_=w1400" alt="Team Vitesse at TEKNOFEST 2024 in Kahramanmaraş" loading="lazy" referrerpolicy="no-referrer"><figcaption>Team Vitesse at TEKNOFEST 2024</figcaption></figure>
+      <figure class="media has" data-slot="teknofest-2024" style="margin:0"><img src="img/team-vitesse.jpg" alt="Team Vitesse at TEKNOFEST 2024 in Kahramanmaraş" loading="lazy"><figcaption>Team Vitesse at TEKNOFEST 2024</figcaption></figure>
     </article>
 
     <article class="proj">
@@ -257,7 +259,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
           <a href="https://drive.google.com/drive/folders/1uzE4qkVb-VtmaB1m1jH063y3jshM8KaW?usp=sharing">Patent filing</a>
         </div>
       </div>
-      <figure class="media has" data-slot="delivery-bot" style="margin:0"><iframe src="https://drive.google.com/file/d/142QWTV6cn5Bd8kuVkm9q8mTgupxwMVCY/preview" title="Simulation of the curb-climbing mechanism" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><figcaption>Curb-climbing mechanism in simulation</figcaption></figure>
+      <figure class="media has" data-slot="delivery-bot" style="margin:0"><video controls playsinline preload="metadata" poster="img/curb-climbing-poster.jpg" title="Simulation of the curb-climbing mechanism"><source src="img/curb-climbing-simulation.mp4" type="video/mp4"><a href="https://drive.google.com/file/d/142QWTV6cn5Bd8kuVkm9q8mTgupxwMVCY/view">Watch the simulation video</a></video><figcaption>Curb-climbing mechanism in simulation</figcaption></figure>
     </article>
 
     <article class="proj flip">
@@ -302,19 +304,19 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
         <p>Built with Team Vitesse for the International UAV Competition. The aircraft takes off and lands vertically and cruises as a fixed-wing plane. Feb 2026 to Jul 2026.</p>
       </article>
       <article>
-        <img class="thumb" src="https://lh3.googleusercontent.com/d/1qPZfCCqyo66ZRzFriZwsX2PUuJLkOFnI=w900" alt="Final look of the IMechE quadcopter" loading="lazy" referrerpolicy="no-referrer">
+        <img class="thumb" src="img/uav-final-look.jpg" alt="Final look of the IMechE quadcopter" loading="lazy">
         <h3>Autonomous quadcopter, IMechE UAS Challenge Pakistan 2024</h3>
         <p>Led development of a quadcopter that flies blood-sample delivery missions on its own and detects landmarks with computer vision, using a Jetson Nano, pymavlink and an OAK-D depth camera. Oct 2024 to Apr 2025.</p>
         <div class="links"><a href="https://drive.google.com/drive/folders/1PtFAWYNhUc9sVE2Gm8DiSKk8ClWkbRiB?usp=sharing">Photos and video</a></div>
       </article>
       <article>
-        <img class="thumb" src="https://lh3.googleusercontent.com/d/1ekhi_STTuza8XHHlX-gSjD1UoY_SP9x7=w900" alt="The fixed-wing UAV built for NDBFC'24" loading="lazy" referrerpolicy="no-referrer">
+        <img class="thumb" src="img/fixed-wing.jpg" alt="The fixed-wing UAV built for NDBFC'24" loading="lazy">
         <h3>Fixed-wing UAV, NDBFC'24</h3>
         <p>Designed a fixed-wing aircraft with a single carbon-fiber boom and tapered wings, built from balsa, XPS foam, depron and carbon fiber, for payload delivery, maneuvers and precision landing at the National Design, Build and Fly Competition. Oct 2024 to Dec 2024.</p>
         <div class="links"><a href="https://drive.google.com/drive/folders/1biUjjHt_rWf6fI6Jr7mpXqKFbYw1-EhM?usp=sharing">Photos and video</a></div>
       </article>
       <article>
-        <img class="thumb" src="https://lh3.googleusercontent.com/d/1r_9J-FM6OeD_EAHwclAp5DXwuUwuJE1A=w900" alt="The off-road buggy at Piston Cup" loading="lazy" referrerpolicy="no-referrer">
+        <img class="thumb" src="img/buggy.jpg" alt="The off-road buggy at Piston Cup" loading="lazy">
         <h3>Off-road buggy, Piston Cup SMME</h3>
         <p>Designed and built an off-road buggy, tuning the powertrain and suspension for rough terrain. The team won Best Maneuverability in 2023 and 2024 and finished second runner-up in 2023. I led the powertrain design team.</p>
         <div class="links">
@@ -480,11 +482,11 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
   <div class="wrap">
     <h2>Awards and certifications</h2>
     <ul class="plain" style="margin-top:28px">
-      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/1NAU2M5_j4vy-wwKPxEwWysa2LmAjaQtV=w240" alt="Medal and certificate of merit" loading="lazy" referrerpolicy="no-referrer"><span><b>Rector's High Achievers Gold Medal, NUST 2024</b><small>For international achievement</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1OTl8-YTOsznuwsa2VS9iksFpXn-9pJAP?usp=sharing">Certificate</a></li>
-      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/1g7LutR1Kklui_g1yzVIMj2C3Nx7YpN9R=w240" alt="Certificate of merit" loading="lazy" referrerpolicy="no-referrer"><span><b>Rector's High Achievers Award, NUST 2023</b><small>For performance in a national-level competition (Piston Cup)</small></span></span><a class="r" href="https://drive.google.com/drive/folders/11NFTs2ukShRPm0itNhzohM6rpUUg4MUA?usp=sharing">Certificate</a></li>
-      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/18rrdO5f9kjh1ykyfBPt9nVCmCxDlBC0M=w240" alt="TEKNOFEST 2024 finalist certificate" loading="lazy" referrerpolicy="no-referrer"><span><b>TEKNOFEST 2024 finalist</b><small>Only team from Pakistan to qualify for the finals</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1D5gts-390ZPSbetDJ-QdBmUjjl5DDXqv?usp=sharing">Certificate</a></li>
-      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/1EfxNyNMIPXFXIpRKO_PHrhLPHreWm37k=w240" alt="Best Maneuvering Performance certificate" loading="lazy" referrerpolicy="no-referrer"><span><b>Best Maneuverability Award, Piston Cup SMME 2023 and 2024</b><small>Won twice</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1SKV8FPAZ7lYHKhfwUoYQ2G-aXnO0FuRN?usp=sharing">Certificate</a></li>
-      <li><span class="lw"><img class="cert" src="https://lh3.googleusercontent.com/d/1tOvmnrTaIXcjkU6r4tmIG9Vth1wzH-i3=w240" alt="Lapel pin award" loading="lazy" referrerpolicy="no-referrer"><span><b>Lapel Pin Award, NUST</b><small>For service as an ASHRAE NUST Student Chapter office bearer</small></span></span><a class="r" href="https://drive.google.com/drive/folders/13pkD9Bar3H760HVlAcgw1jtTy3tLDrxN?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="img/cert-medal.jpg" alt="Medal and certificate of merit" loading="lazy"><span><b>Rector's High Achievers Gold Medal, NUST 2024</b><small>For international achievement</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1OTl8-YTOsznuwsa2VS9iksFpXn-9pJAP?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="img/cert-merit.jpg" alt="Certificate of merit" loading="lazy"><span><b>Rector's High Achievers Award, NUST 2023</b><small>For performance in a national-level competition (Piston Cup)</small></span></span><a class="r" href="https://drive.google.com/drive/folders/11NFTs2ukShRPm0itNhzohM6rpUUg4MUA?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="img/cert-teknofest.jpg" alt="TEKNOFEST 2024 finalist certificate" loading="lazy"><span><b>TEKNOFEST 2024 finalist</b><small>Only team from Pakistan to qualify for the finals</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1D5gts-390ZPSbetDJ-QdBmUjjl5DDXqv?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="img/cert-maneuvering.jpg" alt="Best Maneuvering Performance certificate" loading="lazy"><span><b>Best Maneuverability Award, Piston Cup SMME 2023 and 2024</b><small>Won twice</small></span></span><a class="r" href="https://drive.google.com/drive/folders/1SKV8FPAZ7lYHKhfwUoYQ2G-aXnO0FuRN?usp=sharing">Certificate</a></li>
+      <li><span class="lw"><img class="cert" src="img/cert-lapel.jpg" alt="Lapel pin award" loading="lazy"><span><b>Lapel Pin Award, NUST</b><small>For service as an ASHRAE NUST Student Chapter office bearer</small></span></span><a class="r" href="https://drive.google.com/drive/folders/13pkD9Bar3H760HVlAcgw1jtTy3tLDrxN?usp=sharing">Certificate</a></li>
       <li><span><b>FAA Part 107 Remote Pilot Certificate (small UAS)</b><small>Studying through Unmanned Safety Institute courses at YSU: Part 107 prep, UAS technical foundations, UAS operations, VSO flight</small></span><span class="r">In progress</span></li>
     </ul>
   </div>
