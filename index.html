@@ -121,6 +121,7 @@ dl.facts{margin:0}
 .rows{border-top:1.5px solid var(--ink)}
 .rows .row:first-child{border-top:0}
 .row.has-logo{grid-template-columns:200px 1fr 132px}
+.row .logo-link{justify-self:end;align-self:start;display:block}
 .row .logo{justify-self:end;align-self:start;max-width:120px;max-height:84px;width:auto;height:auto;object-fit:contain}
 .row .logo.chip{background:var(--ink);border-radius:6px;padding:8px 10px;max-width:132px;box-sizing:border-box}
 .row .when{margin:0}
@@ -154,6 +155,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
   .proj.flip .media{order:0}
   .row,.row.has-logo{grid-template-columns:1fr;gap:6px}
   .row .logo{justify-self:start;max-height:64px}
+  .row .logo-link{justify-self:start}
   .more,.more.three,.skills{grid-template-columns:1fr}
   .bar nav{gap:14px;font-size:15px}
   .bar nav a.hide-sm{display:none}
@@ -384,7 +386,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
   <div class="wrap">
     <h2>Research</h2>
     <div class="rows" style="margin-top:28px">
-      <div class="row">
+      <div class="row has-logo">
         <p class="when">Aug 2026 to present</p>
         <div>
           <h3>Graduate Research Assistant</h3>
@@ -394,6 +396,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
           </ul>
           <div class="links"><a href="https://penguin-lab-ysu.github.io/">PENGUIN lab website</a></div>
         </div>
+        <a class="logo-link" href="https://penguin-lab-ysu.github.io/"><img class="logo" src="logo-penguin.png" alt="PENGUIN Lab logo" width="96" height="96" loading="lazy" style="border-radius:6px"></a>
       </div>
       <div class="row">
         <p class="when">Jun 2025 to Aug 2025</p>
