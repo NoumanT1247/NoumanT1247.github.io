@@ -115,6 +115,10 @@ dl.facts{margin:0}
 .more p{margin:0 0 10px;color:var(--muted);font-size:17px}
 .more.three{grid-template-columns:repeat(3,1fr);gap:0 32px}
 .sect-label{font-family:var(--display);font-size:24px;font-weight:700;margin:56px 0 0}
+.tl{list-style:none;margin:28px 0 8px;padding:0;border-top:1.5px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tl time{font-weight:600;color:var(--blue)}
+@media (max-width:640px){.tl li{grid-template-columns:1fr;gap:2px}}
 
 /* timeline rows */
 .row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--line)}
@@ -226,6 +230,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:15px;border-top:1px soli
   <div class="wrap">
     <h2>Projects</h2>
     <p class="sub">Competition aircraft, a delivery robot and current research. Photos and video for each project are in the linked folders.</p>
+    <ol class="tl" aria-label="Projects, newest first"><li><time>Aug 2026 to present</time><span>Aerial additive manufacturing (MS thesis)</span></li><li><time>2026 to present</time><span>AI crack detection with a simulated drone (ASCE 2027)</span></li><li><time>Feb 2026 to Jul 2026</time><span>VTOL fixed-wing UAV, TEKNOFEST 2026</span></li><li><time>Jul 2025 to Aug 2025</time><span>Drone path planning for disaster response</span></li><li><time>Feb 2025 to Sep 2025</time><span>Sky Rescue and VertiDock, TEKNOFEST 2025</span></li><li><time>Sep 2024 to May 2025</time><span>Autonomous delivery robot with a curb-climbing mechanism</span></li><li><time>Oct 2024 to Apr 2025</time><span>Autonomous quadcopter, IMechE UAS Challenge Pakistan 2024</span></li><li><time>Oct 2024 to Dec 2024</time><span>Fixed-wing UAV, NDBFC'24</span></li><li><time>Jul 2024 to Sep 2024</time><span>TEKNOFEST 2024 International UAV Competition finalist</span></li><li><time>Apr 2024 to May 2024</time><span>Humanoid movement mirroring in Webots</span></li><li><time>2023 to 2024</time><span>Off-road buggy, Piston Cup SMME</span></li><li><time>Jun 2023 to Aug 2023</time><span>UAV swarm and gesture control, Aerial Robotics Lab</span></li></ol>
 
     <article class="proj">
       <div>
